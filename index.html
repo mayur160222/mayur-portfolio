@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mayur Yadav | Cybersecurity Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --neon-blue: #00f7ff;
+      --neon-purple: #b700ff;
+      --dark-bg: #0a0a12;
+      --darker-bg: #05050a;
+      --card-bg: #10101c;
+      --text: #f0f0ff;
+      --text-secondary: #b0b0d0;
+      --glow: 0 0 12px rgba(0, 247, 255, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ============ Advanced Animated Background ============ */
+
+    /* Matrix Rain */
+    #matrixCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+      opacity: 0.15;
+    }
+
+    /* Pulsing Grid */
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: 
+        linear-gradient(rgba(0, 247, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 247, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -2;
+      animation: gridPulse 8s infinite alternate;
+    }
+
+    @keyframes gridPulse {
+      0% { opacity: 0.05; transform: scale(1); }
+      100% { opacity: 0.15; transform: scale(1.02); }
+    }
+
+    /* Floating Orbs — kept away from avatar */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(40px);
+      opacity: 0.22;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--neon-blue), transparent 70%);
+      top: 12%;
+      left: 7%;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, var(--neon-purple), transparent 70%);
+      bottom: 18%;
+      right: 10%;
+      animation: float 24s infinite ease-in-out reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(30px, -40px); }
+      50% { transform: translate(-25px, 30px); }
+      75% { transform: translate(35px, 20px); }
+    }
+
+    /* Glitch Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.08),
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.25;
+    }
+
+    /* Drifting Particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--neon-blue);
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: drift linear infinite;
+    }
+
+    @keyframes drift {
+      to {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ============ Rest of Styles ============ */
+
+    section {
+      padding: 7rem 0;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Typing + Pop Name */
+    .hero-name {
+      font-size: 3.8rem;
+      background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid var(--neon-blue);
+      animation: typing 2.2s steps(12, end), blink 0.8s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: var(--neon-blue); }
+    }
+
+    .hero-name.pop {
+      animation: popShine 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2.3s forwards;
+      border-right: none;
+    }
+
+    @keyframes popShine {
+      0% { transform: scale(1); text-shadow: 0 0 10px rgba(0,247,255,0.3); }
+      50% { transform: scale(1.12); text-shadow: 0 0 25px rgba(0,247,255,1), 0 0 40px rgba(183,0,255,0.7); }
+      100% { transform: scale(1); text-shadow: 0 0 10px rgba(0,247,255,0.3); }
+    }
+
+    /* Shine Button */
+    .shine-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      background: transparent;
+      border: 2px solid var(--neon-blue);
+      color: var(--neon-blue);
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .shine-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 247, 255, 0.4), transparent);
+      transition: 0.5s;
+      z-index: -1;
+    }
+
+    .shine-btn:hover {
+      background: rgba(0, 247, 255, 0.15);
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(0,247,255,0.7), 0 0 25px rgba(183,0,255,0.4);
+    }
+
+    .shine-btn:hover::before {
+      left: 100%;
+    }
+
+    /* Other styles unchanged for brevity — kept from previous version */
+    h2 {
+      font-size: 2.6rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: var(--neon-blue);
+      box-shadow: 0 0 10px var(--neon-blue);
+      border-radius: 2px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--neon-blue);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.3rem 2rem;
+      background: rgba(5, 5, 10, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 247, 255, 0.2);
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--neon-blue);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      z-index: 10;
+    }
+
+    .hero-subtitle {
+      font-size: 2.1rem;
+      margin: 1.2rem 0;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-tagline {
+      font-size: 1.25rem;
+      color: var(--neon-purple);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    #about {
+      background: var(--darker-bg);
+    }
+
+    .about-wrapper {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text { flex: 2; }
+    .about-avatar { flex: 1; text-align: center; }
+
+    .avatar-frame {
+      width: 320px;
+      height: 320px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--neon-blue), var(--neon-purple), var(--neon-blue));
+      padding: 4px;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--dark-bg);
+      object-fit: cover;
+    }
+
+    /* Skills, Projects, etc. — kept consistent */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 247, 255, 0.15);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+      cursor: pointer;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.5), var(--glow);
+      z-index: 5;
+    }
+
+    .skill-card h3 {
+      color: var(--neon-blue);
+      margin-bottom: 1.2rem;
+      font-size: 1.4rem;
+    }
+
+    .skill-card ul {
+      list-style: none;
+    }
+
+    .skill-card li {
+      padding: 0.4rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .skill-card li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--neon-purple);
+      font-weight: bold;
+    }
+
+    #certifications {
+      background: var(--darker-bg);
+    }
+
+    .cert-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .cert-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(183, 0, 255, 0.2);
+      border-radius: 10px;
+      padding: 1.4rem;
+      width: 170px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .cert-item:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 12px rgba(183, 0, 255, 0.3);
+    }
+
+    .cert-item h4 {
+      font-size: 1.05rem;
+      margin-top: 0.7rem;
+      color: var(--neon-blue);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(0, 247, 255, 0.1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), var(--glow);
+    }
+
+    .project-content {
+      padding: 1.8rem;
+    }
+
+    .project-content h3 {
+      color: var(--neon-blue);
+      margin-bottom: 0.8rem;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.2rem 0;
+    }
+
+    .tech-tag {
+      background: rgba(0, 247, 255, 0.1);
+      color: var(--neon-blue);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(0, 247, 255, 0.3);
+    }
+
+    #contact {
+      background: var(--darker-bg);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.9rem;
+      margin-bottom: 1.2rem;
+      background: rgba(10, 10, 20, 0.6);
+      border: 1px solid rgba(0, 247, 255, 0.25);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 8px rgba(0, 247, 255, 0.4);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.4rem;
+      margin-top: 1.8rem;
+    }
+
+    .social-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 2px solid var(--neon-blue);
+      color: var(--neon-blue);
+      font-size: 1.3rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--neon-blue);
+      color: var(--dark-bg);
+      transform: translateY(-5px);
+      box-shadow: var(--glow);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 0 1.5rem;
+      background: var(--darker-bg);
+      border-top: 1px solid rgba(0, 247, 255, 0.15);
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .about-wrapper, .contact-wrapper {
+        flex-direction: column;
+        text-align: center;
+      }
+      .avatar-frame { margin: 0 auto; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-name { font-size: 2.8rem; }
+      .hero-subtitle { font-size: 1.7rem; }
+      .hero-tagline { font-size: 1.1rem; }
+      section { padding: 5rem 0; }
+      .nav-links { display: none; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Advanced Background Layers -->
+<canvas id="matrixCanvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="particles" id="particles"></div>
+
+<nav>
+  <div class="nav-logo">MayurYadav</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="container hero-content">
+    <h1 class="hero-name" id="animatedName">Mayur Yadav</h1>
+    <div class="hero-subtitle">Certified Ethical Hacker | Cybersecurity Enthusiast | Penetration Tester</div>
+    <p class="hero-tagline">“Securing the digital world, one exploit at a time.”</p>
+    <a href="#contact" class="shine-btn"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+  </div>
+</section>
+
+<!-- Rest of content (About, Skills, Projects, etc.) -->
+<section id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <div class="about-wrapper">
+      <div class="about-text">
+        <p>
+          Enthusiastic and detail-oriented MCA student in Cybersecurity and Forensics with a strong foundation in network security, VAPT, Cloud security, and Browser security.
+        </p>
+        <p>
+          Passionate about finding vulnerabilities, implementing security solutions, and staying updated with the latest cyber threats and defense mechanisms. Eager to apply my technical knowledge and problem-solving abilities in a real-world security role to protect organizations from evolving cyber threats.
+        </p>
+        <p>
+          During my internship at Elevate Lab (Devtown), I gained hands-on experience in VAPT, cloud security, and threat intelligence, including research on SQLi, Phishing, and XSS attack vectors.
+        </p>
+      </div>
+      <div class="about-avatar">
+        <div class="avatar-frame">
+          <img src="mxyurr.png" alt="Mayur Yadav">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2>Technical Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Cybersecurity</h3>
+        <ul>
+          <li>Ethical Hacking</li>
+          <li>Penetration Testing (VAPT)</li>
+          <li>Vulnerability Assessment</li>
+          <li>Network Security</li>
+          <li>Browser Security</li>
+          <li>Cloud Security</li>
+          <li>Threat Detection</li>
+          <li>Risk Management</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Tools & Platforms</h3>
+        <ul>
+          <li>Kali Linux</li>
+          <li>Metasploit</li>
+          <li>Burp Suite</li>
+          <li>Wireshark</li>
+          <li>Nmap</li>
+          <li>SQLmap</li>
+          <li>Git</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Programming & Networking</h3>
+        <ul>
+          <li>Python (Security Automation)</li>
+          <li>HTML / CSS</li>
+          <li>TCP/IP & Subnetting</li>
+          <li>DNS, DHCP, Routing</li>
+          <li>Team Collaboration</li>
+          <li>Technical Presentations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="container">
+    <h2>Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-item">
+        <i class="fas fa-user-shield" style="font-size:2rem;color:#00f7ff"></i>
+        <h4>CEH<br><small>EC-Council</small></h4>
+      </div>
+      <div class="cert-item">
+        <i class="fas fa-cloud" style="font-size:2rem;color:#b700ff"></i>
+        <h4>Cloud Associate<br><small>IIHT</small></h4>
+      </div>
+      <div class="cert-item">
+        <i class="fas fa-network-wired" style="font-size:2rem;color:#00f7ff"></i>
+        <h4>Computer Networks<br><small>NPTEL</small></h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2>Security Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-content">
+          <h3>ReconMaster</h3>
+          <p>A full-stack web application engineered as an intelligent command center for cybersecurity reconnaissance tools.</p>
+          <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Full-Stack</span>
+            <span class="tech-tag">Recon Tools</span>
+          </div>
+          <a href="https://github.com/mayur160222/Recon_Master" target="_blank" class="shine-btn">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-content">
+          <h3>PassRecon</h3>
+          <p>A Streamlit-based password toolkit for analyzing strength, generating wordlists, and validating policies with regex.</p>
+          <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Streamlit</span>
+            <span class="tech-tag">Regex</span>
+          </div>
+          <a href="https://github.com/mayur160222/PassRecon" target="_blank" class="shine-btn">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-content">
+          <h3>VAPT Internship</h3>
+          <p>Researched SQLi, Phishing, and XSS attack vectors. Contributed to a threat intelligence report focusing on mitigation strategies.</p>
+          <div class="tech-stack">
+            <span class="tech-tag">VAPT</span>
+            <span class="tech-tag">Threat Intel</span>
+            <span class="tech-tag">Security Report</span>
+          </div>
+          <a href="https://linkedin.com/in/mayur-yadav-249a82277" target="_blank" class="shine-btn">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <div class="contact-wrapper">
+      <div>
+        <p>Let's collaborate on securing digital ecosystems. Reach out for opportunities, discussions, or just to connect!</p>
+        <div class="social-links">
+          <a href="https://linkedin.com/in/mayur-yadav-249a82277" target="_blank" class="social-icon">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/mayur160222" target="_blank" class="social-icon">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="mailto:mayuryadav3407@gmail.com" class="social-icon">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="99465aad-fdc3-4c13-b12a-75adddabcb08">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="shine-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Copyright © Mayur Yadav</p>
+    
+  </div>
+</footer>
+
+<script>
+  // ============ MATRIX RAIN ============
+  const canvas = document.getElementById('matrixCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&*アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン";
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = [];
+
+  for (let x = 0; x < columns; x++) {
+    drops[x] = Math.random() * -100;
+  }
+
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(10, 10, 18, 0.04)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#00f7ff';
+    ctx.font = `${fontSize}px monospace`;
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = chars.charAt(Math.floor(Math.random() * chars.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 35);
+
+  // ============ DRIFTING PARTICLES ============
+  const particlesContainer = document.getElementById('particles');
+  const particleCount = 30;
+
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    particle.style.left = Math.random() * 100 + 'vw';
+    particle.style.top = Math.random() * 100 + 'vh';
+    particle.style.animationDuration = (15 + Math.random() * 25) + 's';
+    particle.style.opacity = Math.random() * 0.5 + 0.2;
+    particlesContainer.appendChild(particle);
+  }
+
+  // ============ NAME ANIMATION ============
+  document.addEventListener('DOMContentLoaded', () => {
+    const nameEl = document.getElementById('animatedName');
+    setTimeout(() => {
+      nameEl.classList.add('pop');
+    }, 2300);
+  });
+
+  // ============ SMOOTH SCROLL ============
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      window.scrollTo({
+        top: target.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // ============ RESIZE HANDLER ============
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
+
